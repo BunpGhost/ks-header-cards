@@ -1,0 +1,175 @@
+{
+ "type": "box",
+ "padding": [
+  8,
+  8,
+  8,
+  8
+ ],
+ "let": {
+  "entity": "=config.entity ?? 'sensor.main_power'",
+  "v": "=num(state(entity)) ?? 0",
+  "max": "=num(config.max) ?? 8500",
+  "over_at": "=num(config.over) ?? 4666",
+  "over_ent": "=config.over_entity ?? 'binary_sensor.casa_overpowering'",
+  "ov": "=v >= over_at || state(over_ent) == 'on'",
+  "frac": "=clamp(v / max, 0, 1)",
+  "iv0": "=floor(v)",
+  "d2x": "=floor((v - iv0) * 100 + 0.5)",
+  "carry": "=d2x >= 100",
+  "iv": "=iv0 + (carry ? 1 : 0)",
+  "d2": "=carry ? 0 : d2x",
+  "k": "=floor(iv / 1000)",
+  "int_txt": "=iv >= 1000 ? str(k) + '.' + pad(iv - k * 1000, 3) : str(iv)",
+  "val": "=int_txt + ',' + pad(d2, 2) + ' W'",
+  "vcol": "=ov ? '#b91c1c' : skin.text"
+ },
+ "child": {
+  "type": "vector",
+  "view_box": [
+   320,
+   44
+  ],
+  "fit": "contain",
+  "ops": [
+   {
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 44,
+    "r": 12,
+    "fill": "#eef1f6"
+   },
+   {
+    "type": "group",
+    "opacity": 0.6,
+    "clip": {
+     "x": 0,
+     "y": 0,
+     "w": "=320 * frac",
+     "h": 44,
+     "r": 12
+    },
+    "ops": [
+     {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 44,
+      "visible": "=v <= 2333",
+      "fill": {
+       "gradient": {
+        "type": "linear",
+        "colors": [
+         "#90ee90",
+         "#008000"
+        ],
+        "begin": "left",
+        "end": "right"
+       }
+      }
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 0,
+      "w": 160,
+      "h": 44,
+      "visible": "=v <= 2333",
+      "fill": {
+       "gradient": {
+        "type": "linear",
+        "colors": [
+         "#008000",
+         "#ffa500"
+        ],
+        "begin": "left",
+        "end": "right"
+       }
+      }
+     },
+     {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 44,
+      "visible": "=v > 2333 && v <= 4666",
+      "fill": {
+       "gradient": {
+        "type": "linear",
+        "colors": [
+         "#ffff00",
+         "#ff8c00"
+        ],
+        "begin": "left",
+        "end": "right"
+       }
+      }
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 0,
+      "w": 160,
+      "h": 44,
+      "visible": "=v > 2333 && v <= 4666",
+      "fill": {
+       "gradient": {
+        "type": "linear",
+        "colors": [
+         "#ff8c00",
+         "#ff0000"
+        ],
+        "begin": "left",
+        "end": "right"
+       }
+      }
+     },
+     {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 44,
+      "visible": "=v > 4666",
+      "fill": {
+       "gradient": {
+        "type": "linear",
+        "colors": [
+         "#ffa500",
+         "#ff0000"
+        ],
+        "begin": "left",
+        "end": "right"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "x": 16,
+    "y": 22,
+    "text": "Geral",
+    "size": 14,
+    "weight": "semibold",
+    "baseline": "middle",
+    "fill": "#495468"
+   },
+   {
+    "type": "text",
+    "x": 304,
+    "y": 22,
+    "text": "=val",
+    "size": 15,
+    "weight": "bold",
+    "baseline": "middle",
+    "align": "end",
+    "fill": "=vcol"
+   }
+  ]
+ }
+}

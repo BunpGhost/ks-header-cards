@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "ks-header-cards",
+  "name": "Header cards",
+  "version": "0.1.3",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.3",
+  "description": "Cards for the header of a native dashboard: a power bar with a tiered colour gradient (green, yellow, red) and a now playing square with the album art.",
+  "author": "BunpGhost",
+  "license": "MIT",
+  "capabilities": [
+    "dashboard.card"
+  ],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "powerbar",
+        "name": "Power bar",
+        "description": "Power bar with a tiered colour gradient, a name on the left and the value on the right.",
+        "icon": "mdi:flash",
+        "group": "information",
+        "template": "cards/powerbar.json",
+        "size": {
+          "columns": 5,
+          "rows": 1
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Power sensor",
+            "domains": [
+              "sensor"
+            ]
+          },
+          {
+            "key": "max",
+            "type": "number",
+            "name": "Full scale (W)",
+            "min": 100,
+            "max": 30000,
+            "step": 100,
+            "default": 8500
+          },
+          {
+            "key": "over",
+            "type": "number",
+            "name": "Red from (W)",
+            "min": 100,
+            "max": 30000,
+            "step": 1,
+            "default": 4666
+          },
+          {
+            "key": "over_entity",
+            "type": "entity",
+            "name": "Overpowering switch",
+            "domains": [
+              "binary_sensor",
+              "input_boolean"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nowplaying",
+        "name": "Now playing",
+        "description": "Album art of the media player that is playing, with a music note when there is no picture.",
+        "icon": "mdi:music",
+        "group": "information",
+        "template": "cards/nowplaying.json",
+        "size": {
+          "columns": 1,
+          "rows": 1
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Media player",
+            "domains": [
+              "media_player"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

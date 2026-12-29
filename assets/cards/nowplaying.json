@@ -1,0 +1,48 @@
+{
+ "type": "box",
+ "padding": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "let": {
+  "ent": "=config.entity ?? 'media_player.shairport_sync'",
+  "pic": "=attr(ent, 'entity_picture')",
+  "has": "=pic != null && pic != ''"
+ },
+ "child": {
+  "type": "stack",
+  "width": 52,
+  "height": 52,
+  "children": [
+   {
+    "type": "image",
+    "src": "=pic",
+    "width": 52,
+    "height": 52,
+    "fit": "cover",
+    "radius": 12,
+    "visible": "=has"
+   },
+   {
+    "type": "vector",
+    "view_box": [
+     52,
+     52
+    ],
+    "visible": "=!has",
+    "ops": [
+     {
+      "type": "icon",
+      "cx": 26,
+      "cy": 26,
+      "size": 26,
+      "icon": "mdi:music",
+      "fill": "skin.text"
+     }
+    ]
+   }
+  ]
+ }
+}
