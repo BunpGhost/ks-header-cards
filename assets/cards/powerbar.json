@@ -150,6 +150,17 @@
     ]
    },
    {
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 44,
+    "r": 12,
+    "fill": "#ef4444",
+    "opacity": "=anim.glow",
+    "visible": "=ov"
+   },
+   {
     "type": "text",
     "x": 16,
     "y": 22,
@@ -170,6 +181,15 @@
     "align": "end",
     "fill": "=vcol"
    }
-  ]
+  ],
+  "channels": {
+   "glow": {
+    "wave": true,
+    "min": 0.0,
+    "max": 0.5,
+    "period": 1200,
+    "while": "=ov"
+   }
+  }
  }
 }

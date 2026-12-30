@@ -3,10 +3,10 @@
   "apiVersion": 1,
   "id": "ks-header-cards",
   "name": "Header cards",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
-  "description": "Cards for the header of a native dashboard: a power bar with a tiered colour gradient (green, yellow, red) and a now playing square with the album art.",
+  "description": "Cards for the header of a native dashboard: a power bar with a tiered colour gradient (green, yellow, red, pulsing red when over) and a now playing square with the album art.",
   "author": "BunpGhost",
   "license": "MIT",
   "capabilities": [
